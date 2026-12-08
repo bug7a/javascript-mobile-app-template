@@ -397,11 +397,11 @@ App.slideView = function (view, isIn) {
         return;
     }
 
-    view.setMotion("transform " + App.PAGE_MOTION_TIME + "ms " + App.PAGE_MOTION_CURVE);
     view.css = { transform: outTransform };
     if (!isIn) return;
-    // WHY: The browser has to draw the page outside first, or it does not slide.
-    basic.nextFrame().then(() => { view.css = { transform: inTransform }; });
+    view.setMotion("transform " + App.PAGE_MOTION_TIME + "ms " + App.PAGE_MOTION_CURVE);
+    // WHY withMotion: setMotion() turns the motion on a moment later; the page waits outside until then.
+    view.withMotion((self) => { self.css = { transform: inTransform }; });
 
 };
 

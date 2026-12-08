@@ -18,6 +18,16 @@ Every folder is a ready app with its own `basic/` and `comp/`, so one folder can
 
 The templates are developed in [js-components](https://github.com/bug7a/js-components/tree/main/04-templates/mobile-app-template). This repository holds their ready copies.
 
+## Start a project from a template
+
+One command makes a new folder from a template, with basic.js, every OzdenUI component and the rules for AI coding tools (`AGENTS.md`, `CLAUDE.md`). It needs Node.js 18 or newer; npm only copies the files, the app has no dependencies:
+
+```sh
+npm create basicjs@latest my-shop -- --template shop     # starter, classic, shop, booking, coffee-shop
+cd my-shop
+npx serve
+```
+
 ## Try a template
 
 Open a template folder with a web server (the VS Code Live Server extension) and go to its `index.html`. To see it as a phone, turn on the device toolbar of the developer tools of your browser.
