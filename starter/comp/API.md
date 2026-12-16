@@ -325,7 +325,7 @@ Style packages: `ozden`, `classic`, `ozdenDark`, `light`, `dark`, `gallery`, `ga
 
 ## TextField
 
-`comp/text-field.js` v26.11
+`comp/text-field.js` v26.12
 
 Params:
 
@@ -346,7 +346,7 @@ Params:
 - `titleText: "INPUT NAME"`
 - `placeholder: "input value"`
 - `value: ""`
-- `maxLength: 30`
+- `maxLength: 30`: 0: no limit (as TextAreaField)
 - `showDescription: 0`
 - `descriptionText: ""`
 - `allowHtml: 0`: 1: titleText, descriptionText and unitText are HTML (only for your own texts)

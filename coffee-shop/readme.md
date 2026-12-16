@@ -1,62 +1,50 @@
-# Mola Coffee — mobil uygulama teması
+# Mobile App Template: Coffee Shop
 
-2026-11-01 tarihinde oluşturuldu. `starter` uygulama iskeletini ve `classic` sayfa/varlık düzenini temel alır. Arayüz basic.js ile oluşturulur; derleme adımı yoktur.
+Mola Coffee: a small ordering app for a coffee shop, made with basic.js and OzdenUI. A menu with a search and
+categories, a drink with its size and milk, a cart, a demo order and a loyalty card with stamps. The texts of the app are
+in Turkish. It runs without a server: the data is saved on the device, so you can try every step.
 
-## Açılış
+It is built on the frame of `../starter`. `../shop` is a full store; this one is the small one.
 
-- Bu klasörde bir HTTP sunucusu başlat: `python3 -m http.server 5505 --bind 127.0.0.1`.
-- `http://127.0.0.1:5505/index.html` adresini aç.
-- Tasarım 390 px genişliğindedir ve ekrana sığdırılır (`page.fit(390, 480)`): küçük telefonda aynı düzen orantılı küçülür, yazıların satırları değişmez. Masaüstünde ortalanmış, 480 px genişliğinde görünür.
-- `basic/` ve `comp/` bu klasörün içindedir: klasör tek başına çalışır.
+Open `index.html` with a web server (the VS Code Live Server extension).
 
-## Ekranlar
+## The design: 390 px
 
-- Keşfet: marka alanı, öne çıkan kahve, sadakat özeti ve öneri.
-- Menü: altı içecek, kategori filtreleri, Türkçe/İngilizce I harfine toleranslı arama ve boş sonuç durumu.
-- İçecek: boyut, süt tercihi, adet ve anlık fiyat hesabı.
-- Sepet: seçeneklere göre birleştirilen ürünler, adet değiştirme, sıfıra indirerek kaldırma ve toplam.
-- Demo sipariş: sonuç ekranı, sepetin temizlenmesi, sipariş geçmişi ve damgalar.
-- Mola Club: sekiz damgalık kart, kazanılan demo hediye sayısı ve son beş sipariş.
+The app is drawn 390 px wide and fitted to the screen (`page.fit(390, 480)`, `App.fitPage()` in `app/app.js`): every
+size is a px of that design. A smaller phone shows the same layout a little smaller, with the same lines of text. On a
+screen wider than 480 px it is a column of 480 px in the middle.
 
-## Dosyalar ve özelleştirme
+## The pages
 
-- `app/settings.js`: marka, tema renkleri, sekmeler, ayrı yerel kayıt anahtarı.
-- `app/app.js`: mevcut başlangıç temasından alınan sayfa/geri dönüş/Cordova/Capacitor iskeleti; bu temaya ait kopyadır. `App.createFooter(view, height, createContent)` sabit alt satırı yapar (içecek, sepet); sayfanın `create` fonksiyonu üçüncü parametre olarak `view` alır.
-- `app/store.js`: örnek ürünler, fiyatlar, sepet, siparişler ve kalıcı kayıt.
-- `components/coffee-ui.js`: bu temaya özel başlık, buton, seçim, adet, damga, ürün kartı ve boş durum yardımcıları.
-- `pages/`: ekranların ayrı dosyaları.
-- `assets/`: mevcut temadan kopyalanan içecek çizimleri ve bu tema için çizilen SVG sekme ikonları. Kaynak atıfları `assets/credits.txt` içindedir.
+| Page | What it does |
+|---|---|
+| Keşfet: home (tab) | The brand, the coffee of the day, a summary of the loyalty card, a suggestion. |
+| Menü: the menu (tab) | Six drinks, the categories, a search that knows the Turkish and the English I, an empty state. |
+| A drink | The size, the milk, the count and the price as you choose. The add button stays in a fixed footer. |
+| Sepet: the cart (tab) | Lines with the same choices are one line; the count, removing a line at zero, the total, the demo order. |
+| Mola Club: the loyalty card (tab) | A card of eight stamps, the gifts won, the last five orders. |
 
-## Sınırlar
+## Make it your shop
 
-- Türkçe arayüz. Marka, şube, fiyatlar ve ürünler örnektir.
-- Sunucu, kullanıcı hesabı, ödeme veya gerçek sipariş iletimi yoktur. Arayüzde demo olduğu belirtilir.
-- Damga/hediye kayıtları demo amaçlıdır; gerçek kampanya veya hediye kullanma servisi yoktur.
-- Sepet ve geçmiş yalnızca bu tarayıcıda `mola-coffee-v1-*` anahtarlarıyla saklanır.
-- Cordova/Capacitor bağlantı noktaları korunmuştur; yerel cihaz paketi oluşturulup test edilmedi.
+| File | Change |
+|---|---|
+| `app/settings.js` | The name, the colors, the tabs, the font of the titles (`headingFont`), the key of the saved data (`storageKey`). |
+| `app/store.js` | The drinks, the prices, the cart, the orders and the saved data. |
+| `components/coffee-ui.js` | The parts of the pages: the header, buttons, choices, the count, the stamps, the product card, the empty states. |
+| `pages/*.js` | One file per page. |
+| `app/app.js` | The frame of the app. `App.createFooter(view, height, createContent)` makes the fixed footer of a page; the `create` function of a page gets `view` as its third param. |
+| `assets/` | The drawings of the drinks and the tab icons (credits: `assets/credits.txt`), the font of the titles (`assets/fonts/gelasio.ttf`: Gelasio, SIL OFL 1.1, as wide as Georgia, which Android does not have). |
 
-## Doğrulama
+The text of the search box is 16 px: Safari on an iPhone zooms the page when a field with a smaller text is tapped.
 
-- Tüm JavaScript dosyalarının sözdizimi kontrol edildi.
-- Fiyat, aynı seçenekli ürün birleştirme, sipariş/damga ve boş sipariş koruması Node VM ile doğrulandı.
-- Chrome'da iki büyük boy yulaf sütlü latte: 190 ₺ × 2 = 380 ₺; sepet, demo sipariş ve 2 damga akışı doğrulandı.
-- Yenileme sonrasında damga kaydı korundu.
-- Soğuk kategorisi ve `iced` araması gerçek arayüzde doğrulandı.
-- Masaüstü ve 375 × 844 mobil önizleme görsel olarak incelendi. Konsolda uygulama hatası görülmedi.
-- Mevcut temalara veya ortak komponentlere değişiklik yapılmadı.
+## Before it takes real orders
 
-## Görsel düzeltmeler (2026-11-02)
+This is a demo: **no order is sent and no payment is taken**. The brand, the branch, the prices and the drinks are
+samples. A real app needs a server for the menu and the orders, accounts, a payment service, and a server that keeps the
+stamps and the gifts. The cart and the orders are saved only in this browser (`mola-coffee-v1-*`).
 
-- Hatalar: boş "Sepete ekle" butonu, üst üste binen ana sayfa açıklaması, başlıklardaki yok sayılan satır sonu, "Mola Club" sekmesinde ekrandan taşan alt çubuk, dar ekranda iki satıra bölünen damgalar ve başlık.
-- Seçimler: kategori, boyut ve süt seçenekleri artık dolgulu; `•` ve `✓` işaretleri kalktı.
-- Ana eylem: içecek ve sepette sabit alt satırda (içecek: adet + "Sepete ekle"; sepet: toplam + sipariş).
-- Tab bar içeriğin üstünde yüzer; liste altından kayar. Sayfada kalan kart kesilmez.
-- Arama: proje kuralı gereği `SearchInput` (`ozden`).
-- İkon butonlar, sepet küçük resimleri, son adette çöp kutusu, kesik çizgili boş durumlar, tıklanabilir ürün kartı, damga dairesi.
-- `softText` ve `orange` küçük yazıda okunur olsun diye koyulaştırıldı; sabit renkler `AppSettings.colors` içine taşındı.
+## Checked
 
-## Yazı tipi ve telefon denemesi (2026-11-02)
-
-- Başlık yazı tipi: `assets/fonts/gelasio.ttf` (Gelasio, SIL OFL 1.1; Georgia ile aynı ölçülerde). Android'de Georgia olmadığı için şablonla gelir; değiştirmek için `AppSettings.headingFont`.
-- Arama kutusu 16 px: iPhone Safari daha küçük yazılı alana girince sayfayı yakınlaştırır.
-- Chrome telefon emülasyonunda (390 × 844, çentik 47 px, ev çizgisi 34 px, dokunma) denendi. **Gerçek cihazda denenmedi**: bu makinede Xcode, Android SDK veya bağlı telefon yok.
+Chrome: the prices, lines with the same choices, the demo order and its stamps, the saved data after a reload, the search
+and the categories; at 375 x 844 and on a wide screen, and with phone emulation (390 x 844, a notch, touch). Not checked
+on a real phone.
